@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: careguide-config
+data:
+  LLM_PROVIDER: openai
+  LLM_MODEL: gpt-4o-mini
+  DATA_DIR: /data
+  RETRIEVAL_K: "4"
+  MAX_AGENT_STEPS: "6"

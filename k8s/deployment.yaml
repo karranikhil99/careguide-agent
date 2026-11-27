@@ -1,0 +1,44 @@
+# One replica: Chroma and SQLite live on a ReadWriteOnce volume. To scale out, move the
+# index to a Chroma server or pgvector and the review store to Postgres, then add an HPA.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: careguide
+  labels: {app: careguide}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: careguide}
+  template:
+    metadata:
+      labels: {app: careguide}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 0
+      containers:
+        - name: app
+          image: ghcr.io/YOUR_GITHUB_USER/careguide-agent:latest
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: careguide-config}
+            - secretRef: {name: careguide-llm}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: careguide-data}

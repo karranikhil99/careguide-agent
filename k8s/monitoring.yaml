@@ -1,0 +1,38 @@
+# Requires the Prometheus Operator (for example kube-prometheus-stack).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: careguide
+  labels: {release: prometheus}
+spec:
+  selector:
+    matchLabels: {app: careguide}
+  endpoints:
+    - {port: http, path: /metrics, interval: 30s}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: careguide-alerts
+  labels: {release: prometheus}
+spec:
+  groups:
+    - name: careguide
+      rules:
+        - alert: CareGuideErrors
+          expr: sum(rate(careguide_errors_total[10m])) > 0.05
+          for: 10m
+          labels: {severity: warning}
+          annotations: {summary: "CareGuide is failing to answer (LLM or vector store errors)."}
+        - alert: CareGuideSlowAnswers
+          expr: histogram_quantile(0.95, sum by (le) (rate(careguide_answer_latency_seconds_bucket[10m]))) > 15
+          for: 15m
+          labels: {severity: warning}
+          annotations: {summary: "p95 answer latency is above 15s."}
+        - alert: CareGuideUncitedAnswers
+          expr: |
+            sum(rate(careguide_guardrail_triggers_total{reason=~"missing_citation|no_sources_retrieved"}[30m]))
+              / clamp_min(sum(rate(careguide_requests_total{outcome="answered"}[30m])), 0.001) > 0.10
+          for: 30m
+          labels: {severity: warning}
+          annotations: {summary: "More than 10% of answers lack valid citations; check retrieval and the index."}

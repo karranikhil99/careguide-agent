@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: careguide
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - ingest-job.yaml
+  - deployment.yaml
+  - service.yaml
+  # - monitoring.yaml   # uncomment if the Prometheus Operator is installed

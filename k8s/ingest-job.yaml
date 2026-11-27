@@ -1,0 +1,28 @@
+# Builds the vector index on the shared volume. Re-run to refresh MedlinePlus content:
+#   kubectl -n careguide delete job careguide-ingest --ignore-not-found && kubectl apply -k k8s/
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: careguide-ingest
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 0
+      containers:
+        - name: ingest
+          image: ghcr.io/YOUR_GITHUB_USER/careguide-agent:latest
+          command: ["python", "-m", "app.ingest"]
+          envFrom:
+            - configMapRef: {name: careguide-config}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: careguide-data}

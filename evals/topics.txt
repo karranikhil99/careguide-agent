@@ -1,0 +1,77 @@
+# Search terms sent to the MedlinePlus web service during ingest
+acne
+alcohol
+allerg
+allergy
+alzheimer
+anemia
+anxiety
+asthma
+atrial fibrillation
+back pain
+blood pressure
+breast cancer
+cataract
+celiac
+cholesterol
+cold
+colorectal
+common cold
+constipation
+copd
+coronary
+covid
+covid-19
+dehydration
+depression
+diabetes
+eczema
+epilepsy
+exercise
+flu
+folic
+food allerg
+food poisoning
+foodborne
+gerd
+gestational
+glaucoma
+gout
+headache
+hearing
+heart attack
+heart failure
+heartburn
+hepatitis
+high blood pressure
+hiv
+hyperthyroidism
+hypothyroidism
+insomnia
+irritable bowel
+kidney
+kidney stone
+melanoma
+menopause
+migraine
+multiple sclerosis
+obesity
+osteoarthritis
+osteoporosis
+parkinson
+pneumonia
+pregnancy
+prostate
+psoriasis
+rheumatoid
+shingles
+sleep
+smoking
+stroke
+sun
+sun exposure
+tuberculosis
+type 2 diabetes
+urinary tract
+vaccin
+vaccines

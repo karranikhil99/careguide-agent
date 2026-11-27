@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test fixture shaped like a MedlinePlus healthTopics search response. Not real medical content. -->
+<nlmSearchResult>
+  <term>example</term>
+  <count>2</count>
+  <list num="2" start="0" per="2">
+    <document rank="0" url="https://medlineplus.gov/exampletopic.html">
+      <content name="title">&lt;span class="qt0"&gt;Example&lt;/span&gt; Topic</content>
+      <content name="organizationName">National Library of Medicine</content>
+      <content name="FullSummary">&lt;p&gt;First paragraph about the &lt;span class="qt0"&gt;example&lt;/span&gt; topic.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Point one&lt;/li&gt;&lt;li&gt;Point two &amp;amp; more&lt;/li&gt;&lt;/ul&gt;</content>
+    </document>
+    <document rank="1" url="https://medlineplus.gov/emptytopic.html">
+      <content name="title">Empty Topic</content>
+      <content name="FullSummary"></content>
+    </document>
+  </list>
+</nlmSearchResult>

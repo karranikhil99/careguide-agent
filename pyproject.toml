@@ -1,0 +1,27 @@
+[project]
+name = "careguide-agent"
+version = "0.1.0"
+description = "Agentic RAG assistant that answers general health questions from MedlinePlus, with guardrails, evals and human review."
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=0.2.60",
+  "langchain-core>=0.3.30",
+  "langchain-openai>=0.2.14",
+  "langchain-anthropic>=0.3.3",
+  "chromadb>=0.5.23",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "prometheus-client>=0.21",
+  "requests>=2.32",
+  "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8", "httpx>=0.28"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

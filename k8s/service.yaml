@@ -1,0 +1,11 @@
+# ClusterIP only: the /review screen has no login, so reach it with
+#   kubectl -n careguide port-forward svc/careguide 8000:80
+apiVersion: v1
+kind: Service
+metadata:
+  name: careguide
+  labels: {app: careguide}
+spec:
+  selector: {app: careguide}
+  ports:
+    - {name: http, port: 80, targetPort: http}
